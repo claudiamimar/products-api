@@ -1,0 +1,11 @@
+# Gradle
+.gradle/
+build/
+
+# IDEs
+.idea/
+*.iml
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

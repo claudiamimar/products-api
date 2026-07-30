@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/productsdb
+    username: products_user
+    password: products_pass
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: ProductsHikariPool
+      minimum-idle: 2
+      maximum-pool-size: 10
+      idle-timeout: 30000
+      connection-timeout: 20000
+      max-lifetime: 1800000
+
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+
+logging:
+  level:
+    root: INFO
+    com.mango.products: DEBUG
+    org.springframework.web: INFO

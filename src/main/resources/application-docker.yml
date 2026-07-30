@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:postgres}:${DB_PORT:5432}/${DB_NAME:productsdb}
+    username: ${DB_USER:products_user}
+    password: ${DB_PASS:products_pass}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: DockerHikariPool
+      minimum-idle: 2
+      maximum-pool-size: 10
+      idle-timeout: 30000
+      connection-timeout: 20000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+logging:
+  level:
+    root: INFO
+    com.mango.products: INFO

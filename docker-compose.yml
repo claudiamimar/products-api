@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: products_api
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=productsdb
+      - DB_USER=products_user
+      - DB_PASS=products_pass
+    depends_on:
+      postgres:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+    networks:
+      - products-network
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: products_db
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=productsdb
+      - POSTGRES_USER=products_user
+      - POSTGRES_PASSWORD=products_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U products_user -d productsdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 1G
+    networks:
+      - products-network
+    restart: unless-stopped
+
+networks:
+  products-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
